@@ -1,0 +1,2503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaivalya Academy | Online CBT Test Portal - Civil Lines, Sagar, M.P.</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#f0f4fa',
+              100: '#d9e4f5',
+              200: '#b3c9eb',
+              700: '#1e3a8a',
+              800: '#172554',
+              900: '#0f172a',
+              950: '#090e1a',
+            },
+            saffron: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar for clean CBT palette & tables */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans antialiased selection:bg-saffron-500 selection:text-white">
+
+  <!-- Toast Notification Container (Replaces alert) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Custom Confirmation Modal (Replaces confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-200 animate-fade-in">
+      <div class="flex items-start gap-3.5">
+        <div id="confirm-icon-wrap" class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div class="flex-1">
+          <h3 id="confirm-title" class="text-lg font-bold text-slate-900 font-display">Confirm Action</h3>
+          <p id="confirm-message" class="text-sm text-slate-600 mt-1 leading-relaxed">Are you sure you want to proceed?</p>
+        </div>
+      </div>
+      <div class="mt-6 flex items-center justify-end gap-3">
+        <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Cancel</button>
+        <button id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-navy-800 hover:bg-navy-900 shadow-sm transition">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- File Preview / Details Modal -->
+  <div id="file-preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200 animate-fade-in flex flex-col max-h-[85vh]">
+      <div class="px-6 py-4 bg-navy-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <i data-lucide="file-text" class="w-5 h-5 text-saffron-400 shrink-0"></i>
+          <h3 id="preview-file-title" class="font-bold text-base truncate">File Details</h3>
+        </div>
+        <button onclick="closeFilePreview()" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="preview-file-body" class="p-6 overflow-y-auto space-y-4 text-sm text-slate-700"></div>
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-3">
+        <button onclick="closeFilePreview()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-200 text-slate-800 hover:bg-slate-300 transition">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Institute Global Header -->
+  <header class="bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 text-white shadow-lg border-b-4 border-saffron-500 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <!-- Institute Branding -->
+      <div onclick="navigateHome()" class="flex items-center gap-3.5 cursor-pointer group">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-saffron-400 to-saffron-600 text-navy-950 flex items-center justify-center shadow-md group-hover:scale-105 transition shrink-0">
+          <i data-lucide="graduation-cap" class="w-7 h-7 stroke-[2.2]"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight font-display text-white leading-none">
+              KAIVALYA ACADEMY
+            </h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-saffron-500/20 text-saffron-300 border border-saffron-400/30">
+              CBT Portal
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 flex items-center gap-1 mt-1 font-medium">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-saffron-400 shrink-0"></i>
+            <span>Civil Lines, Sagar, M.P.</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Active User / Portal Switcher Controls -->
+      <div id="header-actions" class="flex items-center gap-2 sm:gap-3">
+        <!-- Dynamically populated based on login state -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="app-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Dynamic Views Injected Here -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div class="flex items-center gap-2 font-medium text-slate-700">
+        <span class="w-2 h-2 rounded-full bg-saffron-500"></span>
+        <span>Kaivalya Academy — Civil Lines, Sagar, Madhya Pradesh</span>
+      </div>
+      <div>
+        Online Computer-Based Test (CBT) & Assessment System &bull; &copy; 2026
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /*************************************************************************
+     * KAIVALYA ACADEMY CBT PORTAL - APPLICATION STATE & PERSISTENCE
+     *************************************************************************/
+    const STORAGE_KEYS = {
+      ADMIN_PASS: 'kaivalya_admin_password_v1',
+      TESTS: 'kaivalya_tests_v1',
+      ATTEMPTS: 'kaivalya_attempts_v1',
+      FILES: 'kaivalya_uploaded_files_v1',
+      CURRENT_STUDENT: 'kaivalya_current_student_v1',
+      ADMIN_SESSION: 'kaivalya_admin_logged_in_v1'
+    };
+
+    // Default realistic sample tests for MPPSC & MP Vyapam / MP SI
+    const DEFAULT_TESTS = [
+      {
+        id: 'test-mppsc-01',
+        title: 'MPPSC Prelims GS Mock Test - 01',
+        category: 'MPPSC State Service',
+        durationMinutes: 10,
+        marksPerQuestion: 2,
+        negativeMarks: 0,
+        createdAt: '2026-12-01T10:00:00Z',
+        questions: [
+          {
+            id: 'q1',
+            text: 'Sagar district of Madhya Pradesh is famously known as the heartland of which historical region?',
+            options: ['Malwa', 'Bundelkhand', 'Baghelkhand', 'Nimar'],
+            correctIndex: 1,
+            explanation: 'Sagar is a major cultural and educational hub of the Bundelkhand region in Madhya Pradesh.'
+          },
+          {
+            id: 'q2',
+            text: 'Dr. Harisingh Gour Vishwavidyalaya, the oldest university in Madhya Pradesh located in Sagar, was founded in which year?',
+            options: ['1942', '1946', '1950', '1956'],
+            correctIndex: 1,
+            explanation: 'Founded on 18 July 1946 by Dr. Sir Hari Singh Gour with his own life savings, it is the oldest university in M.P.'
+          },
+          {
+            id: 'q3',
+            text: 'Which wildlife sanctuary in Sagar district is the largest wildlife sanctuary in Madhya Pradesh?',
+            options: ['Nauradehi Wildlife Sanctuary', 'Ratapani Wildlife Sanctuary', 'Bori Wildlife Sanctuary', 'Gandhi Sagar Sanctuary'],
+            correctIndex: 0,
+            explanation: 'Nauradehi Wildlife Sanctuary (now part of Veerangana Durgavati Tiger Reserve) spans across Sagar, Damoh, Narsinghpur, and Raisen.'
+          },
+          {
+            id: 'q4',
+            text: 'Which river originates near Kakri Bardi hills in Indore district and flows into the Chambal?',
+            options: ['Betwa', 'Shipra', 'Ken', 'Tapti'],
+            correctIndex: 1,
+            explanation: 'River Shipra originates from Kakri Bardi hills near Indore and is famous for the Simhastha Kumbh Mela in Ujjain.'
+          },
+          {
+            id: 'q5',
+            text: 'In which year were the Bhimbetka Rock Shelters declared a UNESCO World Heritage Site?',
+            options: ['1986', '1989', '2003', '2008'],
+            correctIndex: 2,
+            explanation: 'Bhimbetka Rock Shelters in Raisen district were inscribed as a UNESCO World Heritage Site in 2003.'
+          }
+        ]
+      },
+      {
+        id: 'test-mpsi-01',
+        title: 'MP SI & Vyapam General Knowledge Practice',
+        category: 'MP SI / ESB Vyapam',
+        durationMinutes: 8,
+        marksPerQuestion: 1,
+        negativeMarks: 0.25,
+        createdAt: '2026-12-03T14:30:00Z',
+        questions: [
+          {
+            id: 'q201',
+            text: 'Who was the first Chief Minister of Madhya Pradesh after its reorganization on 1 November 1956?',
+            options: ['Pandit Ravishankar Shukla', 'Bhagwantrao Mandloi', 'Kailash Nath Katju', 'Dwarka Prasad Mishra'],
+            correctIndex: 0,
+            explanation: 'Pandit Ravishankar Shukla served as the first Chief Minister of reorganized Madhya Pradesh.'
+          },
+          {
+            id: 'q202',
+            text: 'The famous "Rahatgarh Waterfall" is situated on which river in Sagar district?',
+            options: ['Dhasan River', 'Bina River', 'Sonar River', 'Bewas River'],
+            correctIndex: 1,
+            explanation: 'Rahatgarh Waterfall is located on the Bina River (a tributary of Betwa) near Rahatgarh in Sagar district.'
+          },
+          {
+            id: 'q203',
+            text: 'Which Article of the Indian Constitution deals with the Right to Constitutional Remedies?',
+            options: ['Article 14', 'Article 19', 'Article 21', 'Article 32'],
+            correctIndex: 3,
+            explanation: 'Article 32 grants citizens the right to move the Supreme Court for enforcement of Fundamental Rights.'
+          },
+          {
+            id: 'q204',
+            text: 'What is the State Tree of Madhya Pradesh?',
+            options: ['Sal', 'Teak (Sagon)', 'Banyan (Bargad)', 'Peepal'],
+            correctIndex: 2,
+            explanation: 'The Banyan tree (Ficus benghalensis) is the official State Tree of Madhya Pradesh.'
+          }
+        ]
+      }
+    ];
+
+    const DEFAULT_FILES = [
+      {
+        id: 'file-sample-01',
+        name: 'MP_GK_Question_Bank_2026.pdf',
+        type: 'application/pdf',
+        extension: 'PDF',
+        size: 482304,
+        uploadedAt: '2026-12-02T11:15:00Z',
+        linkedTestTitle: 'MPPSC Prelims GS Mock Test - 01',
+        notes: 'Reference study PDF & answer key uploaded by Kaivalya Academy faculty.',
+        isTextPreviewable: false,
+        contentPreview: 'Binary document stored in portal repository (PDF Document).'
+      }
+    ];
+
+    // Application Runtime State
+    let appState = {
+      view: 'landing', // 'landing' | 'student-dashboard' | 'cbt-exam' | 'result-view' | 'admin-login' | 'admin-dashboard'
+      adminTab: 'tests', // 'tests' | 'upload' | 'results' | 'settings'
+      currentStudent: null, // { name, rollNo }
+      isAdminAuthenticated: false,
+      tests: [],
+      attempts: [],
+      uploadedFiles: [],
+      // Active Exam State
+      exam: {
+        testId: null,
+        currentIndex: 0,
+        answers: {}, // { questionIndex: optionIndex }
+        markedForReview: {}, // { questionIndex: true }
+        visited: {}, // { questionIndex: true }
+        secondsRemaining: 0,
+        timerInterval: null,
+        startedAt: null
+      },
+      // Result View State
+      activeAttemptId: null,
+      // Admin Form / Filter State
+      selectedTestIdForQuestions: null
+    };
+
+    /*************************************************************************
+     * INITIALIZATION & STORAGE HELPERS
+     *************************************************************************/
+    function initApp() {
+      // Load Admin Password
+      if (!localStorage.getItem(STORAGE_KEYS.ADMIN_PASS)) {
+        localStorage.setItem(STORAGE_KEYS.ADMIN_PASS, 'admin123');
+      }
+
+      // Load Tests
+      try {
+        const storedTests = JSON.parse(localStorage.getItem(STORAGE_KEYS.TESTS));
+        if (Array.isArray(storedTests) && storedTests.length > 0) {
+          appState.tests = storedTests;
+        } else {
+          appState.tests = JSON.parse(JSON.stringify(DEFAULT_TESTS));
+          saveTests();
+        }
+      } catch (e) {
+        appState.tests = JSON.parse(JSON.stringify(DEFAULT_TESTS));
+        saveTests();
+      }
+
+      // Load Attempts
+      try {
+        const storedAttempts = JSON.parse(localStorage.getItem(STORAGE_KEYS.ATTEMPTS));
+        appState.attempts = Array.isArray(storedAttempts) ? storedAttempts : [];
+      } catch (e) {
+        appState.attempts = [];
+      }
+
+      // Load Uploaded Files
+      try {
+        const storedFiles = JSON.parse(localStorage.getItem(STORAGE_KEYS.FILES));
+        if (Array.isArray(storedFiles)) {
+          appState.uploadedFiles = storedFiles;
+        } else {
+          appState.uploadedFiles = JSON.parse(JSON.stringify(DEFAULT_FILES));
+          saveFiles();
+        }
+      } catch (e) {
+        appState.uploadedFiles = JSON.parse(JSON.stringify(DEFAULT_FILES));
+        saveFiles();
+      }
+
+      // Load Active Student Session
+      try {
+        const student = JSON.parse(localStorage.getItem(STORAGE_KEYS.CURRENT_STUDENT));
+        if (student && student.name && student.rollNo) {
+          appState.currentStudent = student;
+          appState.view = 'student-dashboard';
+        }
+      } catch (e) {}
+
+      // Load Admin Session
+      if (sessionStorage.getItem(STORAGE_KEYS.ADMIN_SESSION) === 'true') {
+        appState.isAdminAuthenticated = true;
+        if (!appState.currentStudent) {
+          appState.view = 'admin-dashboard';
+        }
+      }
+
+      if (appState.tests.length > 0) {
+        appState.selectedTestIdForQuestions = appState.tests[0].id;
+      }
+
+      render();
+    }
+
+    function saveTests() {
+      localStorage.setItem(STORAGE_KEYS.TESTS, JSON.stringify(appState.tests));
+    }
+
+    function saveAttempts() {
+      localStorage.setItem(STORAGE_KEYS.ATTEMPTS, JSON.stringify(appState.attempts));
+    }
+
+    function saveFiles() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.FILES, JSON.stringify(appState.uploadedFiles));
+      } catch (err) {
+        showToast('Storage quota warning: Large file metadata saved without raw data.', 'warning');
+      }
+    }
+
+    /*************************************************************************
+     * UI UTILITIES (TOAST, CONFIRM MODAL, FORMATTING)
+     *************************************************************************/
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'bg-emerald-900 text-white border-emerald-500',
+        error: 'bg-rose-900 text-white border-rose-500',
+        warning: 'bg-amber-900 text-white border-amber-500',
+        info: 'bg-navy-900 text-white border-saffron-500'
+      };
+      const icons = {
+        success: 'check-circle-2',
+        error: 'alert-circle',
+        warning: 'alert-triangle',
+        info: 'info'
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-xl shadow-xl border-l-4 ${styles[type] || styles.info} animate-fade-in text-sm font-medium`;
+      toast.innerHTML = `
+        <i data-lucide="${icons[type] || 'info'}" class="w-5 h-5 shrink-0"></i>
+        <span class="flex-1 leading-snug">${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(12px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3600);
+    }
+
+    function showConfirm({ title, message, confirmText = 'Confirm', isDanger = false, onConfirm }) {
+      const modal = document.getElementById('confirm-modal');
+      const titleEl = document.getElementById('confirm-title');
+      const msgEl = document.getElementById('confirm-message');
+      const okBtn = document.getElementById('confirm-ok-btn');
+      const cancelBtn = document.getElementById('confirm-cancel-btn');
+      const iconWrap = document.getElementById('confirm-icon-wrap');
+
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+      okBtn.textContent = confirmText;
+
+      if (isDanger) {
+        okBtn.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition';
+        iconWrap.className = 'w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0';
+      } else {
+        okBtn.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-navy-800 hover:bg-navy-900 shadow-sm transition';
+        iconWrap.className = 'w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0';
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        okBtn.onclick = null;
+        cancelBtn.onclick = null;
+      };
+
+      cancelBtn.onclick = cleanup;
+      okBtn.onclick = () => {
+        cleanup();
+        if (typeof onConfirm === 'function') onConfirm();
+      };
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatDateTime(isoString) {
+      if (!isoString) return 'N/A';
+      const d = new Date(isoString);
+      return d.toLocaleString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes === 0) return '0 B';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+    }
+
+    function formatTimer(totalSec) {
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    /*************************************************************************
+     * NAVIGATION & HEADER RENDERING
+     *************************************************************************/
+    function navigateHome() {
+      if (appState.view === 'cbt-exam') {
+        showConfirm({
+          title: 'Leave Ongoing Exam?',
+          message: 'Your test timer is still running. Do you want to submit your test now before leaving?',
+          confirmText: 'Submit & Exit',
+          onConfirm: () => submitCurrentExam(true)
+        });
+        return;
+      }
+      if (appState.isAdminAuthenticated) {
+        appState.view = 'admin-dashboard';
+      } else if (appState.currentStudent) {
+        appState.view = 'student-dashboard';
+      } else {
+        appState.view = 'landing';
+      }
+      render();
+    }
+
+    function switchToAdminLogin() {
+      if (appState.view === 'cbt-exam') {
+        showToast('Please finish or submit your ongoing exam first.', 'warning');
+        return;
+      }
+      if (appState.isAdminAuthenticated) {
+        appState.view = 'admin-dashboard';
+      } else {
+        appState.view = 'admin-login';
+      }
+      render();
+    }
+
+    function switchToStudentPortal() {
+      if (appState.view === 'cbt-exam') return;
+      if (appState.currentStudent) {
+        appState.view = 'student-dashboard';
+      } else {
+        appState.view = 'landing';
+      }
+      render();
+    }
+
+    function studentLogout() {
+      localStorage.removeItem(STORAGE_KEYS.CURRENT_STUDENT);
+      appState.currentStudent = null;
+      appState.view = 'landing';
+      showToast('Logged out from Student Portal.', 'info');
+      render();
+    }
+
+    function adminLogout() {
+      sessionStorage.removeItem(STORAGE_KEYS.ADMIN_SESSION);
+      appState.isAdminAuthenticated = false;
+      appState.view = appState.currentStudent ? 'student-dashboard' : 'landing';
+      showToast('Admin session ended.', 'info');
+      render();
+    }
+
+    function renderHeaderActions() {
+      const container = document.getElementById('header-actions');
+
+      if (appState.view === 'cbt-exam') {
+        container.innerHTML = `
+          <div class="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-xl border border-white/15 text-xs sm:text-sm">
+            <i data-lucide="user-check" class="w-4 h-4 text-saffron-400"></i>
+            <span class="font-semibold truncate max-w-[130px] sm:max-w-[200px]">${escapeHtml(appState.currentStudent?.name || 'Candidate')}</span>
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+
+      if (appState.view === 'admin-dashboard' && appState.isAdminAuthenticated) {
+        html += `
+          <button onclick="switchToStudentPortal()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition flex items-center gap-1.5">
+            <i data-lucide="users" class="w-4 h-4 text-saffron-400"></i>
+            <span class="hidden sm:inline">Student View</span>
+          </button>
+          <button onclick="adminLogout()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition flex items-center gap-1.5">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span>Admin Logout</span>
+          </button>
+        `;
+      } else if (appState.currentStudent) {
+        html += `
+          <div class="hidden md:flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-xl border border-white/15 text-xs">
+            <i data-lucide="id-card" class="w-4 h-4 text-saffron-400"></i>
+            <span><strong class="text-white">${escapeHtml(appState.currentStudent.name)}</strong> (${escapeHtml(appState.currentStudent.rollNo)})</span>
+          </div>
+          <button onclick="switchToAdminLogin()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 text-saffron-300 border border-saffron-400/30 transition flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Admin</span>
+          </button>
+          <button onclick="studentLogout()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-rose-600 text-white transition flex items-center gap-1.5" title="Switch Student / Logout">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Exit</span>
+          </button>
+        `;
+      } else {
+        html += `
+          <button onclick="switchToStudentPortal()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ${appState.view === 'landing' ? 'bg-saffron-500 text-navy-950' : 'bg-white/10 text-white hover:bg-white/20'} transition flex items-center gap-1.5">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            <span>Student Portal</span>
+          </button>
+          <button onclick="switchToAdminLogin()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ${appState.view === 'admin-login' ? 'bg-saffron-500 text-navy-950' : 'bg-white/10 text-white hover:bg-white/20 border border-white/15'} transition flex items-center gap-1.5">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+            <span>Admin Portal</span>
+          </button>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    /*************************************************************************
+     * VIEW 1: LANDING / STUDENT LOGIN & PORTAL SELECTION
+     *************************************************************************/
+    function renderLandingView() {
+      return `
+        <div class="max-w-5xl mx-auto animate-fade-in">
+          <!-- Hero Banner -->
+          <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden border border-navy-700 mb-8">
+            <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-saffron-500/10 blur-2xl pointer-events-none"></div>
+            <div class="relative z-10 max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-saffron-500/20 border border-saffron-400/30 text-saffron-300 text-xs font-semibold mb-4">
+                <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                <span>Premier Competitive Exam Coaching &bull; Civil Lines, Sagar, M.P.</span>
+              </div>
+              <h2 class="text-2xl sm:text-4xl font-extrabold font-display tracking-tight leading-tight">
+                Welcome to <span class="text-saffron-400">Kaivalya Academy</span> Online Examination Portal
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
+                Practice real-time Computer-Based Tests (CBT) for MPPSC, MP SI, Vyapam/ESB, SSC, and Banking exams with instant scorecards, detailed solutions, and performance history.
+              </p>
+            </div>
+          </div>
+
+          <!-- Dual Portal Login Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Student Login Card -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-5">
+                  <div class="w-11 h-11 rounded-2xl bg-navy-100 text-navy-800 flex items-center justify-center">
+                    <i data-lucide="user-graduate" class="w-6 h-6"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-xl font-bold text-slate-900 font-display">Student Exam Login</h3>
+                    <p class="text-xs text-slate-500">Enter your details to attempt tests & view your last attempted result</p>
+                  </div>
+                </div>
+
+                <form onsubmit="handleStudentLogin(event)" class="space-y-4">
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Student Full Name *</label>
+                    <div class="relative">
+                      <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+                      <input id="student-name-input" type="text" required placeholder="e.g., Aarav Tiwari"
+                        class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-navy-700 focus:border-navy-700 transition" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Roll Number / Mobile Number *</label>
+                    <div class="relative">
+                      <i data-lucide="hash" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+                      <input id="student-roll-input" type="text" required placeholder="e.g., KA-101 or 98260XXXXX"
+                        class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-navy-700 focus:border-navy-700 transition" />
+                    </div>
+                  </div>
+
+                  <button type="submit"
+                    class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-navy-800 to-navy-900 hover:from-navy-900 hover:to-navy-950 text-white font-bold text-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 mt-2">
+                    <span>Enter Student Dashboard</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-saffron-400"></i>
+                  </button>
+                </form>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                <span>Active Tests Available: <strong class="text-navy-800">${appState.tests.length}</strong></span>
+                <span>Total Submissions: <strong class="text-navy-800">${appState.attempts.length}</strong></span>
+              </div>
+            </div>
+
+            <!-- Faculty / Admin Card -->
+            <div class="lg:col-span-5 bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-800 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-5">
+                  <div class="w-11 h-11 rounded-2xl bg-saffron-500/20 text-saffron-400 border border-saffron-400/30 flex items-center justify-center">
+                    <i data-lucide="shield" class="w-6 h-6"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-xl font-bold font-display">Faculty & Admin Control</h3>
+                    <p class="text-xs text-slate-400">Manage tests, upload files & change password</p>
+                  </div>
+                </div>
+
+                <ul class="space-y-3 text-sm text-slate-300 my-6">
+                  <li class="flex items-start gap-2.5">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-saffron-400 shrink-0 mt-0.5"></i>
+                    <span>Create & manage CBT mock tests with custom marking</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-saffron-400 shrink-0 mt-0.5"></i>
+                    <span>Upload files in <strong>any format</strong> (CSV, JSON, PDF, DOCX, XLSX, Images)</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-saffron-400 shrink-0 mt-0.5"></i>
+                    <span>Review all student scorecards & update admin password</span>
+                  </li>
+                </ul>
+              </div>
+
+              <button onclick="switchToAdminLogin()"
+                class="w-full py-3.5 px-5 rounded-xl bg-saffron-500 hover:bg-saffron-400 text-navy-950 font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                <i data-lucide="key-round" class="w-4 h-4"></i>
+                <span>Open Admin Portal</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleStudentLogin(e) {
+      e.preventDefault();
+      const name = document.getElementById('student-name-input').value.trim();
+      const rollNo = document.getElementById('student-roll-input').value.trim();
+      if (!name || !rollNo) {
+        showToast('Please enter both your Name and Roll/Mobile Number.', 'error');
+        return;
+      }
+      appState.currentStudent = { name, rollNo };
+      localStorage.setItem(STORAGE_KEYS.CURRENT_STUDENT, JSON.stringify(appState.currentStudent));
+      appState.view = 'student-dashboard';
+      showToast(`Welcome, ${name}!`, 'success');
+      render();
+    }
+
+    /*************************************************************************
+     * VIEW 2: STUDENT DASHBOARD (LAST ATTEMPTED TEST + AVAILABLE TESTS)
+     *************************************************************************/
+    function getStudentAttempts() {
+      if (!appState.currentStudent) return [];
+      const rollNormalized = appState.currentStudent.rollNo.trim().toLowerCase();
+      return appState.attempts
+        .filter(a => a.studentRoll.trim().toLowerCase() === rollNormalized)
+        .sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt));
+    }
+
+    function renderStudentDashboard() {
+      const student = appState.currentStudent;
+      const myAttempts = getStudentAttempts();
+      const lastAttempt = myAttempts.length > 0 ? myAttempts[0] : null;
+
+      return `
+        <div class="space-y-8 animate-fade-in">
+          <!-- Top Student Greeting Bar -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-navy-900 text-saffron-400 font-extrabold text-lg flex items-center justify-center shrink-0">
+                ${escapeHtml(student.name.charAt(0).toUpperCase())}
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="text-xl font-extrabold text-slate-900 font-display">${escapeHtml(student.name)}</h2>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-navy-50 text-navy-800 border border-navy-200">
+                    Roll / ID: ${escapeHtml(student.rollNo)}
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Kaivalya Academy Student Test Center &bull; Civil Lines, Sagar</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 text-sm">
+              <div class="px-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                <div class="text-xs text-slate-500 font-medium">Tests Attempted</div>
+                <div class="text-lg font-extrabold text-navy-900">${myAttempts.length}</div>
+              </div>
+              <div class="px-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                <div class="text-xs text-slate-500 font-medium">Available Tests</div>
+                <div class="text-lg font-extrabold text-saffron-600">${appState.tests.length}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FEATURED: MY LAST ATTEMPTED TEST SECTION -->
+          <section>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 font-display flex items-center gap-2">
+                <i data-lucide="history" class="w-5 h-5 text-saffron-600"></i>
+                <span>My Last Attempted Test</span>
+              </h3>
+            </div>
+
+            ${lastAttempt ? `
+              <div class="bg-gradient-to-r from-navy-900 via-navy-800 to-slate-900 rounded-3xl p-6 text-white shadow-lg border border-navy-700">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                  <div class="space-y-2">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold ${lastAttempt.passed ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' : 'bg-amber-500/20 text-amber-300 border border-amber-400/30'}">
+                      <i data-lucide="${lastAttempt.passed ? 'badge-check' : 'target'}" class="w-3.5 h-3.5"></i>
+                      <span>${lastAttempt.passed ? 'QUALIFIED / PASSED' : 'NEEDS PRACTICE'} &bull; ${lastAttempt.percentage}% Score</span>
+                    </div>
+                    <h4 class="text-xl sm:text-2xl font-extrabold font-display text-white">${escapeHtml(lastAttempt.testTitle)}</h4>
+                    <p class="text-xs sm:text-sm text-slate-300 flex flex-wrap items-center gap-3">
+                      <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-saffron-400"></i> Attempted: ${formatDateTime(lastAttempt.submittedAt)}</span>
+                      <span>&bull;</span>
+                      <span>Accuracy: <strong class="text-white">${lastAttempt.accuracy}%</strong></span>
+                    </p>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-3 sm:gap-4 bg-white/10 p-4 rounded-2xl border border-white/10 shrink-0">
+                    <div class="text-center px-2">
+                      <div class="text-[11px] uppercase tracking-wider text-slate-300 font-semibold">Marks</div>
+                      <div class="text-lg sm:text-xl font-extrabold text-saffron-400 mt-0.5">${lastAttempt.score} / ${lastAttempt.maxScore}</div>
+                    </div>
+                    <div class="text-center px-2 border-x border-white/15">
+                      <div class="text-[11px] uppercase tracking-wider text-slate-300 font-semibold">Correct</div>
+                      <div class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-0.5">${lastAttempt.correctCount}</div>
+                    </div>
+                    <div class="text-center px-2">
+                      <div class="text-[11px] uppercase tracking-wider text-slate-300 font-semibold">Wrong</div>
+                      <div class="text-lg sm:text-xl font-extrabold text-rose-400 mt-0.5">${lastAttempt.wrongCount}</div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
+                    <button onclick="viewAttemptResult('${lastAttempt.id}')"
+                      class="px-5 py-3 rounded-xl bg-saffron-500 hover:bg-saffron-400 text-navy-950 font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                      <i data-lucide="file-check-2" class="w-4 h-4"></i>
+                      <span>View Result & Answer Key</span>
+                    </button>
+                    <button onclick="startExam('${lastAttempt.testId}')"
+                      class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition flex items-center justify-center gap-1.5">
+                      <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                      <span>Re-attempt Test</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ` : `
+              <div class="bg-white rounded-2xl p-6 border border-dashed border-slate-300 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center shrink-0">
+                    <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-slate-800 text-sm sm:text-base">No Test Attempted Yet</h4>
+                    <p class="text-xs text-slate-500 mt-0.5">Select any available test below to start your first online CBT exam. Your latest result will appear right here!</p>
+                  </div>
+                </div>
+              </div>
+            `}
+          </section>
+
+          <!-- AVAILABLE ONLINE TESTS -->
+          <section>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 font-display flex items-center gap-2">
+                <i data-lucide="monitor-play" class="w-5 h-5 text-navy-800"></i>
+                <span>Available Online Tests</span>
+              </h3>
+              <span class="text-xs font-medium text-slate-500">Click "Start Test" to launch CBT interface</span>
+            </div>
+
+            ${appState.tests.length === 0 ? `
+              <div class="bg-white rounded-2xl p-10 text-center border border-slate-200">
+                <p class="text-slate-500 font-medium">No tests have been published yet. Please check back later.</p>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                ${appState.tests.map(test => {
+                  const totalMarks = test.questions.length * test.marksPerQuestion;
+                  const studentPrev = myAttempts.find(a => a.testId === test.id);
+                  return `
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-navy-300 hover:shadow-md transition flex flex-col justify-between">
+                      <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                          <span class="px-3 py-1 rounded-full text-xs font-bold bg-navy-50 text-navy-800 border border-navy-100">
+                            ${escapeHtml(test.category || 'General Mock')}
+                          </span>
+                          ${studentPrev ? `
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                              Last Score: ${studentPrev.score}/${studentPrev.maxScore}
+                            </span>
+                          ` : `
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                              Not Attempted
+                            </span>
+                          `}
+                        </div>
+
+                        <h4 class="text-lg font-extrabold text-slate-900 font-display leading-snug">${escapeHtml(test.title)}</h4>
+
+                        <div class="grid grid-cols-3 gap-2 my-4 p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+                          <div>
+                            <span class="text-slate-400 block">Questions</span>
+                            <strong class="text-slate-800 text-sm">${test.questions.length} MCQs</strong>
+                          </div>
+                          <div>
+                            <span class="text-slate-400 block">Duration</span>
+                            <strong class="text-slate-800 text-sm">${test.durationMinutes} Mins</strong>
+                          </div>
+                          <div>
+                            <span class="text-slate-400 block">Total Marks</span>
+                            <strong class="text-slate-800 text-sm">${totalMarks} (${test.negativeMarks > 0 ? '-' + test.negativeMarks + ' neg' : 'No neg'})</strong>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="flex items-center gap-2.5 pt-2">
+                        <button onclick="startExam('${test.id}')" ${test.questions.length === 0 ? 'disabled' : ''}
+                          class="flex-1 py-3 px-4 rounded-xl bg-navy-800 hover:bg-navy-900 disabled:opacity-40 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                          <i data-lucide="play" class="w-4 h-4 text-saffron-400"></i>
+                          <span>${test.questions.length === 0 ? 'No Questions Yet' : 'Start Online Test'}</span>
+                        </button>
+                        ${studentPrev ? `
+                          <button onclick="viewAttemptResult('${studentPrev.id}')" title="View Last Result"
+                            class="py-3 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition flex items-center gap-1">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                            <span>Result</span>
+                          </button>
+                        ` : ''}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </section>
+
+          <!-- ALL PAST ATTEMPTS HISTORY TABLE -->
+          ${myAttempts.length > 0 ? `
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+              <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+                <h3 class="font-extrabold text-slate-900 font-display text-base flex items-center gap-2">
+                  <i data-lucide="list-checks" class="w-5 h-5 text-navy-800"></i>
+                  <span>Complete Test Attempt History (${myAttempts.length})</span>
+                </h3>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
+                      <th class="py-3 px-5 font-bold">Test Name</th>
+                      <th class="py-3 px-4 font-bold">Date & Time</th>
+                      <th class="py-3 px-4 font-bold">Score</th>
+                      <th class="py-3 px-4 font-bold">Percentage</th>
+                      <th class="py-3 px-5 font-bold text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    ${myAttempts.map((att, idx) => `
+                      <tr class="hover:bg-slate-50/80 transition">
+                        <td class="py-3.5 px-5 font-semibold text-slate-900">
+                          ${escapeHtml(att.testTitle)}
+                          ${idx === 0 ? '<span class="ml-2 px-2 py-0.5 text-[10px] font-bold rounded bg-saffron-100 text-saffron-800">LATEST</span>' : ''}
+                        </td>
+                        <td class="py-3.5 px-4 text-slate-500 text-xs">${formatDateTime(att.submittedAt)}</td>
+                        <td class="py-3.5 px-4 font-bold text-navy-900">${att.score} / ${att.maxScore}</td>
+                        <td class="py-3.5 px-4">
+                          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${att.passed ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                            ${att.percentage}%
+                          </span>
+                        </td>
+                        <td class="py-3.5 px-5 text-right">
+                          <button onclick="viewAttemptResult('${att.id}')"
+                            class="px-3 py-1.5 rounded-lg bg-navy-50 hover:bg-navy-100 text-navy-800 font-semibold text-xs transition">
+                            View Scorecard
+                          </button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * VIEW 3: CBT ONLINE EXAM ENGINE
+     *************************************************************************/
+    function startExam(testId) {
+      const test = appState.tests.find(t => t.id === testId);
+      if (!test || test.questions.length === 0) {
+        showToast('This test has no questions available.', 'error');
+        return;
+      }
+
+      if (appState.exam.timerInterval) {
+        clearInterval(appState.exam.timerInterval);
+      }
+
+      appState.exam = {
+        testId: test.id,
+        currentIndex: 0,
+        answers: {},
+        markedForReview: {},
+        visited: { 0: true },
+        secondsRemaining: Math.max(1, test.durationMinutes) * 60,
+        timerInterval: null,
+        startedAt: new Date().toISOString()
+      };
+
+      appState.view = 'cbt-exam';
+      render();
+
+      appState.exam.timerInterval = setInterval(() => {
+        appState.exam.secondsRemaining -= 1;
+        const timerEl = document.getElementById('cbt-timer-display');
+        if (timerEl) {
+          timerEl.textContent = formatTimer(Math.max(0, appState.exam.secondsRemaining));
+          if (appState.exam.secondsRemaining <= 60) {
+            timerEl.parentElement.classList.add('bg-rose-600', 'text-white', 'animate-pulse');
+            timerEl.parentElement.classList.remove('bg-navy-900', 'text-saffron-400');
+          }
+        }
+        if (appState.exam.secondsRemaining <= 0) {
+          clearInterval(appState.exam.timerInterval);
+          showToast('Time is up! Auto-submitting your test...', 'warning');
+          submitCurrentExam(true);
+        }
+      }, 1000);
+    }
+
+    function selectExamOption(optionIdx) {
+      const qIdx = appState.exam.currentIndex;
+      appState.exam.answers[qIdx] = optionIdx;
+      appState.exam.visited[qIdx] = true;
+      render();
+    }
+
+    function clearExamResponse() {
+      const qIdx = appState.exam.currentIndex;
+      delete appState.exam.answers[qIdx];
+      render();
+    }
+
+    function markForReviewAndNext() {
+      const test = appState.tests.find(t => t.id === appState.exam.testId);
+      const qIdx = appState.exam.currentIndex;
+      appState.exam.markedForReview[qIdx] = true;
+      appState.exam.visited[qIdx] = true;
+      if (qIdx < test.questions.length - 1) {
+        jumpToQuestion(qIdx + 1);
+      } else {
+        render();
+      }
+    }
+
+    function saveAndNextQuestion() {
+      const test = appState.tests.find(t => t.id === appState.exam.testId);
+      const qIdx = appState.exam.currentIndex;
+      delete appState.exam.markedForReview[qIdx];
+      appState.exam.visited[qIdx] = true;
+      if (qIdx < test.questions.length - 1) {
+        jumpToQuestion(qIdx + 1);
+      } else {
+        render();
+      }
+    }
+
+    function jumpToQuestion(index) {
+      appState.exam.currentIndex = index;
+      appState.exam.visited[index] = true;
+      render();
+    }
+
+    function confirmSubmitExam() {
+      const test = appState.tests.find(t => t.id === appState.exam.testId);
+      const answeredCount = Object.keys(appState.exam.answers).length;
+      const total = test.questions.length;
+      showConfirm({
+        title: 'Submit Online Test?',
+        message: `You have answered ${answeredCount} out of ${total} questions. Once submitted, you cannot change your answers.`,
+        confirmText: 'Submit Test Now',
+        onConfirm: () => submitCurrentExam(true)
+      });
+    }
+
+    function submitCurrentExam(force = false) {
+      if (appState.exam.timerInterval) {
+        clearInterval(appState.exam.timerInterval);
+        appState.exam.timerInterval = null;
+      }
+
+      const test = appState.tests.find(t => t.id === appState.exam.testId);
+      if (!test) return;
+
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unattemptedCount = 0;
+      let rawScore = 0;
+
+      const detailedResponses = test.questions.map((q, idx) => {
+        const selectedOption = appState.exam.answers.hasOwnProperty(idx) ? appState.exam.answers[idx] : null;
+        let status = 'unattempted';
+        if (selectedOption === null) {
+          unattemptedCount++;
+        } else if (selectedOption === q.correctIndex) {
+          correctCount++;
+          rawScore += Number(test.marksPerQuestion || 1);
+          status = 'correct';
+        } else {
+          wrongCount++;
+          rawScore -= Number(test.negativeMarks || 0);
+          status = 'wrong';
+        }
+
+        return {
+          questionId: q.id,
+          questionText: q.text,
+          options: q.options,
+          correctIndex: q.correctIndex,
+          selectedOption,
+          status,
+          explanation: q.explanation || ''
+        };
+      });
+
+      const maxScore = test.questions.length * Number(test.marksPerQuestion || 1);
+      const finalScore = Number(rawScore.toFixed(2));
+      const percentage = maxScore > 0 ? Math.max(0, Number(((finalScore / maxScore) * 100).toFixed(1))) : 0;
+      const attemptedTotal = correctCount + wrongCount;
+      const accuracy = attemptedTotal > 0 ? Number(((correctCount / attemptedTotal) * 100).toFixed(1)) : 0;
+
+      const attemptRecord = {
+        id: 'att-' + Date.now(),
+        testId: test.id,
+        testTitle: test.title,
+        studentName: appState.currentStudent?.name || 'Guest Student',
+        studentRoll: appState.currentStudent?.rollNo || 'N/A',
+        score: finalScore,
+        maxScore,
+        percentage,
+        accuracy,
+        passed: percentage >= 40,
+        correctCount,
+        wrongCount,
+        unattemptedCount,
+        submittedAt: new Date().toISOString(),
+        responses: detailedResponses
+      };
+
+      appState.attempts.unshift(attemptRecord);
+      saveAttempts();
+
+      appState.activeAttemptId = attemptRecord.id;
+      appState.view = 'result-view';
+      showToast('Test submitted successfully! Here is your scorecard.', 'success');
+      render();
+    }
+
+    function renderCbtExamView() {
+      const test = appState.tests.find(t => t.id === appState.exam.testId);
+      if (!test) return `<div class="p-8 text-center">Test not found.</div>`;
+
+      const qIdx = appState.exam.currentIndex;
+      const question = test.questions[qIdx];
+      const selectedOpt = appState.exam.answers.hasOwnProperty(qIdx) ? appState.exam.answers[qIdx] : null;
+      const optionLabels = ['A', 'B', 'C', 'D'];
+
+      // Counts for legend
+      let answeredCount = 0;
+      let markedCount = 0;
+      let notVisitedCount = 0;
+      let notAnsweredCount = 0;
+
+      test.questions.forEach((_, idx) => {
+        const isAns = appState.exam.answers.hasOwnProperty(idx);
+        const isMarked = !!appState.exam.markedForReview[idx];
+        const isVisited = !!appState.exam.visited[idx];
+        if (isMarked) markedCount++;
+        else if (isAns) answeredCount++;
+        else if (!isVisited) notVisitedCount++;
+        else notAnsweredCount++;
+      });
+
+      return `
+        <div class="animate-fade-in space-y-4">
+          <!-- Exam Top Sub-Bar -->
+          <div class="bg-white rounded-2xl px-5 py-3.5 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-saffron-600">${escapeHtml(test.category)}</span>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 font-display">${escapeHtml(test.title)}</h2>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="px-4 py-2 rounded-xl bg-navy-900 text-saffron-400 font-mono font-extrabold text-base sm:text-lg flex items-center gap-2 shadow-inner">
+                <i data-lucide="clock" class="w-4 h-4"></i>
+                <span id="cbt-timer-display">${formatTimer(appState.exam.secondsRemaining)}</span>
+              </div>
+              <button onclick="confirmSubmitExam()"
+                class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Submit Test</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Main CBT Split Layout -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <!-- Left: Question Panel -->
+            <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between min-h-[430px]">
+              <div>
+                <!-- Question Header -->
+                <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70 rounded-t-2xl">
+                  <span class="text-sm font-extrabold text-navy-900">
+                    Question ${qIdx + 1} <span class="text-slate-400 font-medium">of ${test.questions.length}</span>
+                  </span>
+                  <div class="flex items-center gap-2 text-xs font-semibold">
+                    <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">+${test.marksPerQuestion} Marks</span>
+                    ${test.negativeMarks > 0 ? `<span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">-${test.negativeMarks} Neg</span>` : ''}
+                  </div>
+                </div>
+
+                <!-- Question Text & Options -->
+                <div class="p-6">
+                  <p class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-6">
+                    ${escapeHtml(question.text)}
+                  </p>
+
+                  <div class="space-y-3">
+                    ${question.options.map((opt, optIdx) => {
+                      const isSelected = selectedOpt === optIdx;
+                      return `
+                        <button type="button" onclick="selectExamOption(${optIdx})"
+                          class="w-full text-left p-4 rounded-xl border-2 transition flex items-center gap-3.5 ${
+                            isSelected
+                              ? 'border-navy-800 bg-navy-50/80 shadow-sm'
+                              : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+                          }">
+                          <span class="w-8 h-8 rounded-lg font-bold text-sm flex items-center justify-center shrink-0 transition ${
+                            isSelected
+                              ? 'bg-navy-800 text-white'
+                              : 'bg-slate-100 text-slate-600'
+                          }">
+                            ${optionLabels[optIdx]}
+                          </span>
+                          <span class="text-sm sm:text-base font-medium ${isSelected ? 'text-navy-950 font-semibold' : 'text-slate-700'}">
+                            ${escapeHtml(opt)}
+                          </span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Question Action Footer -->
+              <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 rounded-b-2xl flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="clearExamResponse()"
+                    class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 transition">
+                    Clear Response
+                  </button>
+                  <button type="button" onclick="markForReviewAndNext()"
+                    class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-amber-800 bg-amber-100 hover:bg-amber-200 transition">
+                    Mark for Review & Next
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  ${qIdx > 0 ? `
+                    <button type="button" onclick="jumpToQuestion(${qIdx - 1})"
+                      class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 transition">
+                      Previous
+                    </button>
+                  ` : ''}
+                  <button type="button" onclick="saveAndNextQuestion()"
+                    class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-navy-800 hover:bg-navy-900 shadow-sm transition flex items-center gap-1.5">
+                    <span>${qIdx === test.questions.length - 1 ? 'Save Answer' : 'Save & Next'}</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Question Palette -->
+            <div class="lg:col-span-4 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-5">
+              <div>
+                <h3 class="font-extrabold text-slate-900 font-display text-sm uppercase tracking-wider">Question Palette</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Tap any number to jump directly</p>
+              </div>
+
+              <!-- Legend -->
+              <div class="grid grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-100">
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded bg-emerald-600 text-white font-bold flex items-center justify-center text-[10px]">${answeredCount}</span>
+                  <span class="text-slate-600">Answered</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded bg-rose-500 text-white font-bold flex items-center justify-center text-[10px]">${notAnsweredCount}</span>
+                  <span class="text-slate-600">Not Answered</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded bg-amber-500 text-white font-bold flex items-center justify-center text-[10px]">${markedCount}</span>
+                  <span class="text-slate-600">Marked Review</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-[10px]">${notVisitedCount}</span>
+                  <span class="text-slate-600">Not Visited</span>
+                </div>
+              </div>
+
+              <!-- Grid of Numbers -->
+              <div class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 max-h-60 overflow-y-auto p-1">
+                ${test.questions.map((_, idx) => {
+                  const isCurrent = idx === qIdx;
+                  const isAns = appState.exam.answers.hasOwnProperty(idx);
+                  const isMarked = !!appState.exam.markedForReview[idx];
+                  const isVisited = !!appState.exam.visited[idx];
+
+                  let btnStyle = 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
+                  if (isMarked) btnStyle = 'bg-amber-500 text-white border-amber-600';
+                  else if (isAns) btnStyle = 'bg-emerald-600 text-white border-emerald-700';
+                  else if (isVisited) btnStyle = 'bg-rose-500 text-white border-rose-600';
+
+                  return `
+                    <button type="button" onclick="jumpToQuestion(${idx})"
+                      class="h-10 rounded-xl font-bold text-xs border transition flex items-center justify-center ${btnStyle} ${isCurrent ? 'ring-2 ring-offset-2 ring-navy-800 scale-105' : ''}">
+                      ${idx + 1}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <button onclick="confirmSubmitExam()"
+                class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+                Finish & Submit Exam
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * VIEW 4: RESULT & DETAILED ANSWER KEY SCORECARD
+     *************************************************************************/
+    function viewAttemptResult(attemptId) {
+      appState.activeAttemptId = attemptId;
+      appState.view = 'result-view';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderResultView() {
+      const attempt = appState.attempts.find(a => a.id === appState.activeAttemptId);
+      if (!attempt) {
+        return `
+          <div class="bg-white rounded-2xl p-8 text-center border border-slate-200">
+            <p class="text-slate-600 font-medium">Result record not found.</p>
+            <button onclick="navigateHome()" class="mt-4 px-4 py-2 rounded-xl bg-navy-800 text-white text-sm font-semibold">Back to Dashboard</button>
+          </div>
+        `;
+      }
+
+      const optionLabels = ['A', 'B', 'C', 'D'];
+
+      return `
+        <div class="max-w-4xl mx-auto space-y-6 animate-fade-in">
+          <!-- Back Navigation -->
+          <div class="flex items-center justify-between">
+            <button onclick="navigateHome()"
+              class="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm transition flex items-center gap-2 shadow-sm">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span>Back to Dashboard</span>
+            </button>
+            <span class="text-xs text-slate-500">Submitted: ${formatDateTime(attempt.submittedAt)}</span>
+          </div>
+
+          <!-- Official Scorecard Banner -->
+          <div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 px-6 py-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-4 border-saffron-500">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-widest text-saffron-400">Kaivalya Academy &bull; Official CBT Scorecard</p>
+                <h2 class="text-xl sm:text-2xl font-extrabold font-display mt-1">${escapeHtml(attempt.testTitle)}</h2>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                  Candidate: <strong class="text-white">${escapeHtml(attempt.studentName)}</strong> &bull; Roll/ID: <strong class="text-white">${escapeHtml(attempt.studentRoll)}</strong>
+                </p>
+              </div>
+              <div class="px-4 py-2.5 rounded-2xl text-center shrink-0 ${attempt.passed ? 'bg-emerald-500/20 border border-emerald-400/40 text-emerald-300' : 'bg-rose-500/20 border border-rose-400/40 text-rose-300'}">
+                <div class="text-[10px] font-bold uppercase tracking-wider">Result Status</div>
+                <div class="text-lg font-extrabold font-display">${attempt.passed ? 'PASSED' : 'NEEDS IMPROVEMENT'}</div>
+              </div>
+            </div>
+
+            <!-- Metrics Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 bg-slate-50/60">
+              <div class="p-4 text-center">
+                <div class="text-xs text-slate-500 font-medium">Total Score</div>
+                <div class="text-xl font-extrabold text-navy-900 mt-1">${attempt.score} <span class="text-xs font-normal text-slate-400">/ ${attempt.maxScore}</span></div>
+              </div>
+              <div class="p-4 text-center">
+                <div class="text-xs text-slate-500 font-medium">Percentage</div>
+                <div class="text-xl font-extrabold text-saffron-600 mt-1">${attempt.percentage}%</div>
+              </div>
+              <div class="p-4 text-center">
+                <div class="text-xs text-slate-500 font-medium">Correct</div>
+                <div class="text-xl font-extrabold text-emerald-600 mt-1">${attempt.correctCount}</div>
+              </div>
+              <div class="p-4 text-center">
+                <div class="text-xs text-slate-500 font-medium">Incorrect</div>
+                <div class="text-xl font-extrabold text-rose-600 mt-1">${attempt.wrongCount}</div>
+              </div>
+              <div class="p-4 text-center col-span-2 sm:col-span-1">
+                <div class="text-xs text-slate-500 font-medium">Accuracy</div>
+                <div class="text-xl font-extrabold text-slate-800 mt-1">${attempt.accuracy}%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detailed Question-by-Question Review -->
+          <div class="space-y-4">
+            <h3 class="text-lg font-extrabold text-slate-900 font-display flex items-center gap-2">
+              <i data-lucide="book-open-check" class="w-5 h-5 text-navy-800"></i>
+              <span>Question-Wise Solution & Answer Key</span>
+            </h3>
+
+            ${attempt.responses.map((item, idx) => {
+              const badgeStyles = {
+                correct: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+                wrong: 'bg-rose-100 text-rose-800 border-rose-200',
+                unattempted: 'bg-slate-100 text-slate-600 border-slate-200'
+              };
+              const badgeLabels = {
+                correct: 'Correct Answer',
+                wrong: 'Incorrect Answer',
+                unattempted: 'Not Attempted'
+              };
+
+              return `
+                <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Question ${idx + 1}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${badgeStyles[item.status]}">
+                      ${badgeLabels[item.status]}
+                    </span>
+                  </div>
+
+                  <p class="font-bold text-slate-900 text-sm sm:text-base leading-relaxed">${escapeHtml(item.questionText)}</p>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    ${item.options.map((opt, optIdx) => {
+                      const isCorrect = optIdx === item.correctIndex;
+                      const isUserSelected = optIdx === item.selectedOption;
+
+                      let optClass = 'bg-slate-50 border-slate-200 text-slate-700';
+                      let tag = '';
+                      if (isCorrect) {
+                        optClass = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold';
+                        tag = '<span class="ml-auto text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">Correct</span>';
+                      } else if (isUserSelected && !isCorrect) {
+                        optClass = 'bg-rose-50 border-rose-500 text-rose-950 font-semibold';
+                        tag = '<span class="ml-auto text-[11px] font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded">Your Answer</span>';
+                      }
+
+                      return `
+                        <div class="p-3 rounded-xl border text-xs sm:text-sm flex items-center gap-2.5 ${optClass}">
+                          <span class="w-6 h-6 rounded-md bg-white border border-slate-200 font-bold text-xs flex items-center justify-center shrink-0">
+                            ${optionLabels[optIdx]}
+                          </span>
+                          <span class="flex-1">${escapeHtml(opt)}</span>
+                          ${tag}
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  ${item.explanation ? `
+                    <div class="p-3.5 rounded-xl bg-navy-50/70 border border-navy-100 text-xs sm:text-sm text-navy-900 flex items-start gap-2.5">
+                      <i data-lucide="lightbulb" class="w-4 h-4 text-saffron-600 shrink-0 mt-0.5"></i>
+                      <div><strong>Explanation:</strong> ${escapeHtml(item.explanation)}</div>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * VIEW 5: ADMIN LOGIN
+     *************************************************************************/
+    function renderAdminLoginView() {
+      return `
+        <div class="max-w-md mx-auto mt-6 animate-fade-in">
+          <div class="bg-white rounded-3xl p-7 sm:p-8 shadow-lg border border-slate-200">
+            <div class="w-14 h-14 rounded-2xl bg-navy-900 text-saffron-400 flex items-center justify-center mx-auto mb-4 shadow-md">
+              <i data-lucide="shield-check" class="w-7 h-7"></i>
+            </div>
+            <h2 class="text-2xl font-extrabold text-center text-slate-900 font-display">Admin Portal Login</h2>
+            <p class="text-xs text-center text-slate-500 mt-1">Kaivalya Academy &bull; Civil Lines, Sagar, M.P.</p>
+
+            <form onsubmit="handleAdminLogin(event)" class="mt-6 space-y-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Administrator Password</label>
+                <div class="relative">
+                  <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+                  <input id="admin-pass-input" type="password" required placeholder="Enter admin password"
+                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                </div>
+                <p class="text-[11px] text-slate-400 mt-2 flex items-center gap-1">
+                  <i data-lucide="info" class="w-3.5 h-3.5 text-saffron-600"></i>
+                  <span>Default password: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold text-slate-700">admin123</code> (Can be changed inside Admin Settings)</span>
+                </p>
+              </div>
+
+              <button type="submit"
+                class="w-full py-3.5 rounded-xl bg-navy-900 hover:bg-navy-950 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                <span>Unlock Admin Dashboard</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 text-saffron-400"></i>
+              </button>
+            </form>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 text-center">
+              <button onclick="switchToStudentPortal()" class="text-xs font-semibold text-navy-700 hover:underline">
+                &larr; Return to Student Login
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const inputPass = document.getElementById('admin-pass-input').value;
+      const savedPass = localStorage.getItem(STORAGE_KEYS.ADMIN_PASS) || 'admin123';
+      if (inputPass === savedPass) {
+        appState.isAdminAuthenticated = true;
+        sessionStorage.setItem(STORAGE_KEYS.ADMIN_SESSION, 'true');
+        appState.view = 'admin-dashboard';
+        showToast('Authenticated as Kaivalya Academy Admin.', 'success');
+        render();
+      } else {
+        showToast('Incorrect Admin Password. Please try again.', 'error');
+      }
+    }
+
+    /*************************************************************************
+     * VIEW 6: ADMIN DASHBOARD (TESTS, UNIVERSAL FILE UPLOAD, RESULTS, PASSWORD)
+     *************************************************************************/
+    function setAdminTab(tabName) {
+      appState.adminTab = tabName;
+      render();
+    }
+
+    function renderAdminDashboard() {
+      const tabs = [
+        { id: 'tests', label: 'Tests & Questions', icon: 'file-question' },
+        { id: 'upload', label: 'Upload Files (Any Format)', icon: 'upload-cloud' },
+        { id: 'results', label: 'Student Results', icon: 'bar-chart-3' },
+        { id: 'settings', label: 'Change Password & Settings', icon: 'key-round' }
+      ];
+
+      return `
+        <div class="space-y-6 animate-fade-in">
+          <!-- Admin Top Summary Header -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-saffron-100 text-saffron-800">
+                Admin Control Panel
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 font-display mt-1">
+                Kaivalya Academy Management
+              </h2>
+              <p class="text-xs text-slate-500">Civil Lines, Sagar, M.P. &bull; Manage mock tests, question files, student results & security</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[11px] text-slate-500 font-medium">Total Tests</div>
+                <div class="text-lg font-extrabold text-navy-900">${appState.tests.length}</div>
+              </div>
+              <div class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[11px] text-slate-500 font-medium">Uploaded Files</div>
+                <div class="text-lg font-extrabold text-saffron-600">${appState.uploadedFiles.length}</div>
+              </div>
+              <div class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[11px] text-slate-500 font-medium">Attempts</div>
+                <div class="text-lg font-extrabold text-emerald-600">${appState.attempts.length}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation Tabs -->
+          <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+            ${tabs.map(t => `
+              <button onclick="setAdminTab('${t.id}')"
+                class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 ${
+                  appState.adminTab === t.id
+                    ? 'bg-navy-900 text-white shadow-sm'
+                    : 'text-slate-600 hover:bg-slate-100'
+                }">
+                <i data-lucide="${t.icon}" class="w-4 h-4 ${appState.adminTab === t.id ? 'text-saffron-400' : ''}"></i>
+                <span>${t.label}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Active Tab Content -->
+          <div>
+            ${appState.adminTab === 'tests' ? renderAdminTestsTab() : ''}
+            ${appState.adminTab === 'upload' ? renderAdminUploadTab() : ''}
+            ${appState.adminTab === 'results' ? renderAdminResultsTab() : ''}
+            ${appState.adminTab === 'settings' ? renderAdminSettingsTab() : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    /* --- ADMIN TAB 1: TESTS & QUESTIONS --- */
+    function renderAdminTestsTab() {
+      const selectedTest = appState.tests.find(t => t.id === appState.selectedTestIdForQuestions) || appState.tests[0] || null;
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Column: Create New Test + Manage Existing Tests -->
+          <div class="lg:col-span-5 space-y-6">
+            <!-- Create New Test Card -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+              <h3 class="text-base font-extrabold text-slate-900 font-display flex items-center gap-2 mb-4">
+                <i data-lucide="plus-circle" class="w-5 h-5 text-saffron-600"></i>
+                <span>Create New Online Test</span>
+              </h3>
+              <form onsubmit="handleCreateTest(event)" class="space-y-3.5 text-sm">
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Test Title *</label>
+                  <input id="new-test-title" type="text" required placeholder="e.g., MPPSC Prelims Mock Test - 02"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Exam Category / Subject *</label>
+                  <input id="new-test-category" type="text" required placeholder="e.g., MPPSC / MP SI / General Hindi"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                </div>
+                <div class="grid grid-cols-3 gap-2.5">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Minutes *</label>
+                    <input id="new-test-duration" type="number" min="1" max="240" value="15" required
+                      class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">+ Marks *</label>
+                    <input id="new-test-marks" type="number" step="0.5" min="0.5" value="2" required
+                      class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">- Neg *</label>
+                    <input id="new-test-neg" type="number" step="0.25" min="0" value="0" required
+                      class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                  </div>
+                </div>
+                <button type="submit"
+                  class="w-full py-3 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-bold text-sm shadow-sm transition">
+                  + Create Test Paper
+                </button>
+              </form>
+            </div>
+
+            <!-- Existing Tests List -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+              <h3 class="text-base font-extrabold text-slate-900 font-display mb-3">Published Tests (${appState.tests.length})</h3>
+              <div class="space-y-2.5">
+                ${appState.tests.map(t => `
+                  <div onclick="selectTestForEditing('${t.id}')"
+                    class="p-3.5 rounded-xl border cursor-pointer transition flex items-center justify-between gap-2 ${
+                      selectedTest && selectedTest.id === t.id
+                        ? 'border-navy-800 bg-navy-50/70'
+                        : 'border-slate-200 hover:bg-slate-50'
+                    }">
+                    <div class="min-w-0">
+                      <div class="font-bold text-sm text-slate-900 truncate">${escapeHtml(t.title)}</div>
+                      <div class="text-xs text-slate-500 mt-0.5">${t.questions.length} Qs &bull; ${t.durationMinutes} mins &bull; ${escapeHtml(t.category)}</div>
+                    </div>
+                    <button type="button" onclick="event.stopPropagation(); deleteTest('${t.id}')" title="Delete Test"
+                      class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition shrink-0">
+                      <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Add Questions & View Questions for Selected Test -->
+          <div class="lg:col-span-7 space-y-6">
+            ${selectedTest ? `
+              <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 mb-5">
+                  <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-saffron-600">Editing Question Bank</span>
+                    <h3 class="text-lg font-extrabold text-slate-900 font-display">${escapeHtml(selectedTest.title)}</h3>
+                  </div>
+                  <button onclick="setAdminTab('upload')"
+                    class="px-3 py-1.5 rounded-xl bg-saffron-100 hover:bg-saffron-200 text-saffron-900 font-bold text-xs transition flex items-center gap-1.5">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                    <span>Bulk Upload File</span>
+                  </button>
+                </div>
+
+                <!-- Add Manual Question Form -->
+                <form onsubmit="handleAddManualQuestion(event)" class="space-y-3.5 text-sm">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Question Text *</label>
+                    <textarea id="q-text-input" rows="2" required placeholder="Type your multiple-choice question here..."
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy-800"></textarea>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-xs font-bold text-slate-600 mb-1">Option A *</label>
+                      <input id="q-opt-0" type="text" required placeholder="Option A"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-slate-600 mb-1">Option B *</label>
+                      <input id="q-opt-1" type="text" required placeholder="Option B"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-slate-600 mb-1">Option C *</label>
+                      <input id="q-opt-2" type="text" required placeholder="Option C"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-slate-600 mb-1">Option D *</label>
+                      <input id="q-opt-3" type="text" required placeholder="Option D"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                      <label class="block text-xs font-bold text-slate-600 mb-1">Correct Option *</label>
+                      <select id="q-correct-idx" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-navy-800">
+                        <option value="0">Option A</option>
+                        <option value="1">Option B</option>
+                        <option value="2">Option C</option>
+                        <option value="3">Option D</option>
+                      </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                      <label class="block text-xs font-bold text-slate-600 mb-1">Solution Explanation (Optional)</label>
+                      <input id="q-explanation" type="text" placeholder="Short explanation shown after test submission"
+                        class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                    </div>
+                  </div>
+                  <button type="submit"
+                    class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+                    + Add Question to Test
+                  </button>
+                </form>
+              </div>
+
+              <!-- Current Questions in Selected Test -->
+              <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <h4 class="font-extrabold text-slate-900 font-display text-sm uppercase tracking-wider mb-4">
+                  Questions in "${escapeHtml(selectedTest.title)}" (${selectedTest.questions.length})
+                </h4>
+                ${selectedTest.questions.length === 0 ? `
+                  <p class="text-sm text-slate-500 py-4 text-center">No questions added yet. Add manually above or upload a file!</p>
+                ` : `
+                  <div class="space-y-3 max-h-[420px] overflow-y-auto pr-1">
+                    ${selectedTest.questions.map((q, idx) => `
+                      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-3">
+                        <div class="space-y-1.5 text-xs sm:text-sm">
+                          <div class="font-bold text-slate-900">Q${idx + 1}. ${escapeHtml(q.text)}</div>
+                          <div class="flex flex-wrap gap-2 text-xs">
+                            ${q.options.map((o, oIdx) => `
+                              <span class="px-2 py-0.5 rounded ${oIdx === q.correctIndex ? 'bg-emerald-100 text-emerald-800 font-bold' : 'bg-white border border-slate-200 text-slate-600'}">
+                                ${['A', 'B', 'C', 'D'][oIdx]}: ${escapeHtml(o)}
+                              </span>
+                            `).join('')}
+                          </div>
+                        </div>
+                        <button onclick="deleteQuestionFromTest('${selectedTest.id}', ${idx})" title="Remove Question"
+                          class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition shrink-0">
+                          <i data-lucide="x-circle" class="w-4 h-4"></i>
+                        </button>
+                      </div>
+                    `).join('')}
+                  </div>
+                `}
+              </div>
+            ` : `
+              <div class="bg-white rounded-2xl p-8 text-center border border-slate-200">
+                <p class="text-slate-500">Create a test on the left to start adding questions.</p>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleCreateTest(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-test-title').value.trim();
+      const category = document.getElementById('new-test-category').value.trim();
+      const durationMinutes = parseInt(document.getElementById('new-test-duration').value, 10) || 10;
+      const marksPerQuestion = parseFloat(document.getElementById('new-test-marks').value) || 1;
+      const negativeMarks = parseFloat(document.getElementById('new-test-neg').value) || 0;
+
+      const newTest = {
+        id: 'test-' + Date.now(),
+        title,
+        category,
+        durationMinutes,
+        marksPerQuestion,
+        negativeMarks,
+        createdAt: new Date().toISOString(),
+        questions: []
+      };
+
+      appState.tests.unshift(newTest);
+      appState.selectedTestIdForQuestions = newTest.id;
+      saveTests();
+      showToast(`Test "${title}" created! Now add questions or upload a file.`, 'success');
+      render();
+    }
+
+    function selectTestForEditing(testId) {
+      appState.selectedTestIdForQuestions = testId;
+      render();
+    }
+
+    function deleteTest(testId) {
+      showConfirm({
+        title: 'Delete Test Paper?',
+        message: 'This will remove the test paper from the portal. Existing student scorecards will remain in history.',
+        confirmText: 'Delete Test',
+        isDanger: true,
+        onConfirm: () => {
+          appState.tests = appState.tests.filter(t => t.id !== testId);
+          if (appState.selectedTestIdForQuestions === testId) {
+            appState.selectedTestIdForQuestions = appState.tests[0]?.id || null;
+          }
+          saveTests();
+          showToast('Test deleted.', 'info');
+          render();
+        }
+      });
+    }
+
+    function handleAddManualQuestion(e) {
+      e.preventDefault();
+      const test = appState.tests.find(t => t.id === appState.selectedTestIdForQuestions);
+      if (!test) return;
+
+      const text = document.getElementById('q-text-input').value.trim();
+      const options = [
+        document.getElementById('q-opt-0').value.trim(),
+        document.getElementById('q-opt-1').value.trim(),
+        document.getElementById('q-opt-2').value.trim(),
+        document.getElementById('q-opt-3').value.trim()
+      ];
+      const correctIndex = parseInt(document.getElementById('q-correct-idx').value, 10);
+      const explanation = document.getElementById('q-explanation').value.trim();
+
+      test.questions.push({
+        id: 'q-' + Date.now(),
+        text,
+        options,
+        correctIndex,
+        explanation
+      });
+
+      saveTests();
+      showToast('Question added to test!', 'success');
+      render();
+    }
+
+    function deleteQuestionFromTest(testId, qIdx) {
+      const test = appState.tests.find(t => t.id === testId);
+      if (!test) return;
+      test.questions.splice(qIdx, 1);
+      saveTests();
+      showToast('Question removed.', 'info');
+      render();
+    }
+
+    /* --- ADMIN TAB 2: UNIVERSAL FILE UPLOAD (ANY FORMAT) --- */
+    function renderAdminUploadTab() {
+      return `
+        <div class="space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Upload Box -->
+            <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900 font-display flex items-center gap-2">
+                  <i data-lucide="file-up" class="w-5 h-5 text-saffron-600"></i>
+                  <span>Upload Question Bank or Study File (Any Format Supported)</span>
+                </h3>
+                <p class="text-xs text-slate-500 mt-1">
+                  Upload <strong>any file format</strong> (<code class="bg-slate-100 px-1 rounded">.csv</code>, <code class="bg-slate-100 px-1 rounded">.json</code>, <code class="bg-slate-100 px-1 rounded">.txt</code>, <code class="bg-slate-100 px-1 rounded">.pdf</code>, <code class="bg-slate-100 px-1 rounded">.docx</code>, <code class="bg-slate-100 px-1 rounded">.xlsx</code>, images, etc.). Structured CSV/JSON/TXT files automatically import MCQs into your chosen test!
+                </p>
+              </div>
+
+              <!-- Target Test Selector -->
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Target Test Paper (for MCQ Auto-Import & Linking)</label>
+                <select id="upload-target-test" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-navy-800">
+                  <option value="__NEW__">+ Create a Brand New Test from Uploaded File</option>
+                  ${appState.tests.map(t => `
+                    <option value="${t.id}" ${appState.selectedTestIdForQuestions === t.id ? 'selected' : ''}>
+                      Import into: ${escapeHtml(t.title)} (${t.questions.length} Qs)
+                    </option>
+                  `).join('')}
+                </select>
+              </div>
+
+              <!-- Drag & Drop / Universal File Input -->
+              <label for="universal-file-input"
+                class="block border-2 border-dashed border-navy-300 hover:border-saffron-500 bg-navy-50/40 hover:bg-saffron-50/40 rounded-2xl p-8 text-center cursor-pointer transition group">
+                <div class="w-14 h-14 rounded-2xl bg-white text-navy-800 group-hover:text-saffron-600 shadow-sm border border-slate-200 flex items-center justify-center mx-auto mb-3 transition">
+                  <i data-lucide="cloud-upload" class="w-7 h-7"></i>
+                </div>
+                <p class="text-sm font-extrabold text-slate-900">Click to Choose Any File or Drag & Drop Here</p>
+                <p class="text-xs text-slate-500 mt-1">Accepts ALL formats (*/*): CSV, JSON, TXT, PDF, DOC/DOCX, XLS/XLSX, PNG/JPG, ZIP, etc.</p>
+                <input id="universal-file-input" type="file" accept="*/*" onchange="handleUniversalFileUpload(event)" class="hidden" />
+              </label>
+
+              <!-- Optional Note -->
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Optional File Description / Batch Note</label>
+                <input id="upload-file-note" type="text" placeholder="e.g., MPPSC Batch-A Sunday Test Paper or Reference Material"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+              </div>
+            </div>
+
+            <!-- Templates & Format Guide -->
+            <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-6 shadow-sm flex flex-col justify-between space-y-5">
+              <div class="space-y-4">
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="sparkles" class="w-5 h-5 text-saffron-400"></i>
+                  <h4 class="font-extrabold font-display text-base">Quick Templates & Format Help</h4>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  Want to bulk-import questions in one click? Download a ready-to-use CSV or JSON template below, edit it in Excel or Notepad, and upload it here.
+                </p>
+
+                <div class="flex flex-wrap gap-2.5">
+                  <button type="button" onclick="downloadSampleTemplate('csv')"
+                    class="px-3.5 py-2 rounded-xl bg-saffron-500 hover:bg-saffron-400 text-navy-950 font-bold text-xs transition flex items-center gap-1.5">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span>Sample CSV Template</span>
+                  </button>
+                  <button type="button" onclick="downloadSampleTemplate('json')"
+                    class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/15 transition flex items-center gap-1.5">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span>Sample JSON Template</span>
+                  </button>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 space-y-1.5">
+                  <div class="font-bold text-saffron-300">What happens when you upload:</div>
+                  <p>&bull; <strong>CSV / JSON / TXT:</strong> Automatically parses MCQs and adds them directly into the selected test!</p>
+                  <p>&bull; <strong>PDF / DOCX / XLSX / Images / Other:</strong> Saved in the Academy File Repository below with instant preview/download and linked to your test.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Uploaded Files Repository Table -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+              <h3 class="font-extrabold text-slate-900 font-display text-base flex items-center gap-2">
+                <i data-lucide="folder-open" class="w-5 h-5 text-navy-800"></i>
+                <span>Uploaded Files & Question Banks (${appState.uploadedFiles.length})</span>
+              </h3>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
+                    <th class="py-3 px-5 font-bold">File Name</th>
+                    <th class="py-3 px-4 font-bold">Format</th>
+                    <th class="py-3 px-4 font-bold">Size</th>
+                    <th class="py-3 px-4 font-bold">Linked Test / Status</th>
+                    <th class="py-3 px-4 font-bold">Uploaded On</th>
+                    <th class="py-3 px-5 font-bold text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${appState.uploadedFiles.length === 0 ? `
+                    <tr><td colspan="6" class="py-8 text-center text-slate-400">No files uploaded yet.</td></tr>
+                  ` : appState.uploadedFiles.map(f => `
+                    <tr class="hover:bg-slate-50 transition">
+                      <td class="py-3.5 px-5">
+                        <div class="font-bold text-slate-900">${escapeHtml(f.name)}</div>
+                        ${f.notes ? `<div class="text-xs text-slate-500">${escapeHtml(f.notes)}</div>` : ''}
+                      </td>
+                      <td class="py-3.5 px-4">
+                        <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold bg-navy-50 text-navy-800 border border-navy-200 uppercase">
+                          ${escapeHtml(f.extension || 'FILE')}
+                        </span>
+                      </td>
+                      <td class="py-3.5 px-4 text-xs text-slate-600 font-medium">${formatBytes(f.size)}</td>
+                      <td class="py-3.5 px-4 text-xs font-semibold text-emerald-700">${escapeHtml(f.linkedTestTitle || 'Stored in Repository')}</td>
+                      <td class="py-3.5 px-4 text-xs text-slate-500">${formatDateTime(f.uploadedAt)}</td>
+                      <td class="py-3.5 px-5 text-right space-x-1.5">
+                        <button onclick="openFilePreview('${f.id}')"
+                          class="px-3 py-1.5 rounded-lg bg-navy-50 hover:bg-navy-100 text-navy-800 font-semibold text-xs transition">
+                          Inspect
+                        </button>
+                        <button onclick="deleteUploadedFile('${f.id}')"
+                          class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                          <i data-lucide="trash-2" class="w-4 h-4 inline"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleUniversalFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const targetSelect = document.getElementById('upload-target-test');
+      const targetVal = targetSelect ? targetSelect.value : '__NEW__';
+      const noteVal = document.getElementById('upload-file-note')?.value.trim() || '';
+      const ext = (file.name.split('.').pop() || 'FILE').toUpperCase();
+
+      const reader = new FileReader();
+      const isTextLike = ['CSV', 'JSON', 'TXT', 'TSV', 'XML', 'MD'].includes(ext) || file.type.startsWith('text/');
+
+      reader.onload = function (e) {
+        const rawResult = e.target.result;
+        let parsedQuestions = [];
+
+        if (isTextLike && typeof rawResult === 'string') {
+          parsedQuestions = parseQuestionsFromTextContent(rawResult, ext);
+        }
+
+        let targetTest = null;
+        if (targetVal === '__NEW__') {
+          const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ');
+          targetTest = {
+            id: 'test-' + Date.now(),
+            title: cleanName || 'Uploaded Test Paper',
+            category: 'Imported File Test',
+            durationMinutes: 15,
+            marksPerQuestion: 2,
+            negativeMarks: 0,
+            createdAt: new Date().toISOString(),
+            questions: []
+          };
+          appState.tests.unshift(targetTest);
+          appState.selectedTestIdForQuestions = targetTest.id;
+        } else {
+          targetTest = appState.tests.find(t => t.id === targetVal);
+        }
+
+        if (parsedQuestions.length > 0 && targetTest) {
+          targetTest.questions.push(...parsedQuestions);
+          saveTests();
+        } else if (targetVal === '__NEW__' && targetTest) {
+          saveTests();
+        }
+
+        const fileRecord = {
+          id: 'file-' + Date.now(),
+          name: file.name,
+          type: file.type || 'application/octet-stream',
+          extension: ext,
+          size: file.size,
+          uploadedAt: new Date().toISOString(),
+          linkedTestTitle: targetTest
+            ? `${targetTest.title}${parsedQuestions.length > 0 ? ` (+${parsedQuestions.length} MCQs imported)` : ' (Attached)'}`
+            : 'Academy Repository',
+          notes: noteVal,
+          isTextPreviewable: isTextLike,
+          contentPreview: isTextLike && typeof rawResult === 'string'
+            ? rawResult.slice(0, 4000)
+            : `Binary / Document file (${file.type || ext}) uploaded to Kaivalya Academy repository.`,
+          dataUrl: !isTextLike && file.size <= 1500000 ? rawResult : null
+        };
+
+        appState.uploadedFiles.unshift(fileRecord);
+        saveFiles();
+
+        if (parsedQuestions.length > 0) {
+          showToast(`Uploaded "${file.name}" and imported ${parsedQuestions.length} questions into "${targetTest.title}"!`, 'success');
+        } else {
+          showToast(`File "${file.name}" (${ext}) uploaded & saved successfully!`, 'success');
+        }
+
+        event.target.value = '';
+        render();
+      };
+
+      if (isTextLike) {
+        reader.readAsText(file);
+      } else {
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function parseQuestionsFromTextContent(content, ext) {
+      const imported = [];
+      try {
+        if (ext === 'JSON' || content.trim().startsWith('[') || content.trim().startsWith('{')) {
+          const data = JSON.parse(content);
+          const arr = Array.isArray(data) ? data : (Array.isArray(data.questions) ? data.questions : []);
+          arr.forEach((item, idx) => {
+            const qText = item.question || item.text || item.q;
+            const opts = item.options || [item.optionA || item.a, item.optionB || item.b, item.optionC || item.c, item.optionD || item.d];
+            if (qText && Array.isArray(opts) && opts.length >= 4 && opts[0] && opts[1]) {
+              let cIdx = 0;
+              if (typeof item.correctIndex === 'number') cIdx = item.correctIndex;
+              else if (typeof item.answer === 'string') {
+                const map = { A: 0, B: 1, C: 2, D: 3, '0': 0, '1': 1, '2': 2, '3': 3 };
+                cIdx = map[item.answer.trim().toUpperCase()] ?? 0;
+              }
+              imported.push({
+                id: 'q-imp-' + Date.now() + '-' + idx,
+                text: String(qText).trim(),
+                options: opts.slice(0, 4).map(o => String(o || '').trim()),
+                correctIndex: Math.min(3, Math.max(0, cIdx)),
+                explanation: String(item.explanation || '').trim()
+              });
+            }
+          });
+          return imported;
+        }
+
+        // CSV / TXT line parser: Question,OptionA,OptionB,OptionC,OptionD,CorrectOption(A/B/C/D),Explanation
+        const lines = content.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        lines.forEach((line, idx) => {
+          if (idx === 0 && line.toLowerCase().startsWith('question')) return; // skip header
+          const cols = parseCsvRow(line);
+          if (cols.length >= 6) {
+            const ansLetter = (cols[5] || 'A').trim().toUpperCase();
+            const map = { A: 0, B: 1, C: 2, D: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+            imported.push({
+              id: 'q-csv-' + Date.now() + '-' + idx,
+              text: cols[0],
+              options: [cols[1], cols[2], cols[3], cols[4]],
+              correctIndex: map[ansLetter] ?? 0,
+              explanation: cols[6] || ''
+            });
+          }
+        });
+      } catch (err) {
+        // Fallback: store as raw document without throwing error
+      }
+      return imported;
+    }
+
+    function parseCsvRow(row) {
+      const result = [];
+      let current = '';
+      let inQuotes = false;
+      for (let i = 0; i < row.length; i++) {
+        const ch = row[i];
+        if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+          result.push(current.trim());
+          current = '';
+        } else {
+          current += ch;
+        }
+      }
+      result.push(current.trim());
+      return result;
+    }
+
+    function downloadSampleTemplate(format) {
+      let content = '';
+      let filename = '';
+      let mime = 'text/plain';
+
+      if (format === 'csv') {
+        filename = 'Kaivalya_Academy_Question_Template.csv';
+        mime = 'text/csv';
+        content = [
+          'Question,OptionA,OptionB,OptionC,OptionD,CorrectOption,Explanation',
+          '"Where is Kaivalya Academy located in Sagar?","Civil Lines","Makronia","Cantt","Gopalganj","A","Kaivalya Academy is situated at Civil Lines, Sagar, M.P."',
+          '"Which river is known as the Lifeline of Madhya Pradesh?","Chambal","Narmada","Betwa","Son","B","River Narmada is revered as the Lifeline of Madhya Pradesh."'
+        ].join('\n');
+      } else {
+        filename = 'Kaivalya_Academy_Question_Template.json';
+        mime = 'application/json';
+        content = JSON.stringify([
+          {
+            question: 'Where is Kaivalya Academy located in Sagar?',
+            options: ['Civil Lines', 'Makronia', 'Cantt', 'Gopalganj'],
+            correctIndex: 0,
+            explanation: 'Kaivalya Academy is situated at Civil Lines, Sagar, M.P.'
+          },
+          {
+            question: 'Which river is known as the Lifeline of Madhya Pradesh?',
+            options: ['Chambal', 'Narmada', 'Betwa', 'Son'],
+            correctIndex: 1,
+            explanation: 'River Narmada is revered as the Lifeline of Madhya Pradesh.'
+          }
+        ], null, 2);
+      }
+
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded ${filename}`, 'success');
+    }
+
+    function openFilePreview(fileId) {
+      const file = appState.uploadedFiles.find(f => f.id === fileId);
+      if (!file) return;
+
+      const modal = document.getElementById('file-preview-modal');
+      const titleEl = document.getElementById('preview-file-title');
+      const bodyEl = document.getElementById('preview-file-body');
+
+      titleEl.textContent = file.name;
+
+      let mediaHtml = '';
+      if (file.dataUrl && file.type.startsWith('image/')) {
+        mediaHtml = `<img src="${file.dataUrl}" alt="${escapeHtml(file.name)}" class="max-h-72 rounded-xl border border-slate-200 mx-auto" />`;
+      } else if (file.isTextPreviewable) {
+        mediaHtml = `<pre class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs overflow-x-auto max-h-64 font-mono">${escapeHtml(file.contentPreview)}</pre>`;
+      } else {
+        mediaHtml = `
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-center justify-between">
+            <span>Format: <strong>${escapeHtml(file.extension)}</strong> (${formatBytes(file.size)})</span>
+            ${file.dataUrl ? `<a href="${file.dataUrl}" download="${escapeHtml(file.name)}" class="px-3 py-1.5 rounded-lg bg-navy-800 text-white font-bold">Download File</a>` : ''}
+          </div>
+        `;
+      }
+
+      bodyEl.innerHTML = `
+        <div class="grid grid-cols-2 gap-3 text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+          <div><span class="text-slate-400 block">Uploaded On</span><strong>${formatDateTime(file.uploadedAt)}</strong></div>
+          <div><span class="text-slate-400 block">Linked Test</span><strong class="text-emerald-700">${escapeHtml(file.linkedTestTitle)}</strong></div>
+        </div>
+        ${file.notes ? `<div class="text-xs text-slate-600"><strong>Faculty Note:</strong> ${escapeHtml(file.notes)}</div>` : ''}
+        ${mediaHtml}
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeFilePreview() {
+      const modal = document.getElementById('file-preview-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function deleteUploadedFile(fileId) {
+      appState.uploadedFiles = appState.uploadedFiles.filter(f => f.id !== fileId);
+      saveFiles();
+      showToast('File entry deleted from repository.', 'info');
+      render();
+    }
+
+    /* --- ADMIN TAB 3: STUDENT RESULTS OVERVIEW --- */
+    function renderAdminResultsTab() {
+      return `
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-extrabold text-slate-900 font-display text-base">All Student Test Results (${appState.attempts.length})</h3>
+              <p class="text-xs text-slate-500">Live performance log of all candidates at Kaivalya Academy</p>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
+                  <th class="py-3 px-5 font-bold">Student Name & Roll</th>
+                  <th class="py-3 px-4 font-bold">Test Attempted</th>
+                  <th class="py-3 px-4 font-bold">Score</th>
+                  <th class="py-3 px-4 font-bold">Correct / Wrong</th>
+                  <th class="py-3 px-4 font-bold">Percentage</th>
+                  <th class="py-3 px-4 font-bold">Submitted</th>
+                  <th class="py-3 px-5 font-bold text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${appState.attempts.length === 0 ? `
+                  <tr><td colspan="7" class="py-10 text-center text-slate-400">No students have attempted a test yet.</td></tr>
+                ` : appState.attempts.map(att => `
+                  <tr class="hover:bg-slate-50 transition">
+                    <td class="py-3.5 px-5">
+                      <div class="font-bold text-slate-900">${escapeHtml(att.studentName)}</div>
+                      <div class="text-xs text-slate-500">ID: ${escapeHtml(att.studentRoll)}</div>
+                    </td>
+                    <td class="py-3.5 px-4 font-medium text-slate-800">${escapeHtml(att.testTitle)}</td>
+                    <td class="py-3.5 px-4 font-extrabold text-navy-900">${att.score} / ${att.maxScore}</td>
+                    <td class="py-3.5 px-4 text-xs">
+                      <span class="text-emerald-700 font-bold">${att.correctCount} Right</span> &bull;
+                      <span class="text-rose-600 font-bold">${att.wrongCount} Wrong</span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${att.passed ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                        ${att.percentage}%
+                      </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-xs text-slate-500">${formatDateTime(att.submittedAt)}</td>
+                    <td class="py-3.5 px-5 text-right">
+                      <button onclick="viewAttemptResult('${att.id}')"
+                        class="px-3 py-1.5 rounded-lg bg-navy-50 hover:bg-navy-100 text-navy-800 font-semibold text-xs transition">
+                        Inspect Sheet
+                      </button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    /* --- ADMIN TAB 4: CHANGE ADMIN PASSWORD & PORTAL SETTINGS --- */
+    function renderAdminSettingsTab() {
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          <!-- Change Admin Password Form -->
+          <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-slate-200">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-xl bg-navy-100 text-navy-800 flex items-center justify-center">
+                <i data-lucide="key-round" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900 font-display">Change Admin Password</h3>
+                <p class="text-xs text-slate-500">Update your Kaivalya Academy administrator login password</p>
+              </div>
+            </div>
+
+            <form onsubmit="handleChangeAdminPassword(event)" class="space-y-4 text-sm">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Current Password *</label>
+                <input id="curr-admin-pass" type="password" required placeholder="Enter current password"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">New Password *</label>
+                <input id="new-admin-pass" type="password" required minlength="4" placeholder="Enter new password (min 4 chars)"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Confirm New Password *</label>
+                <input id="confirm-admin-pass" type="password" required minlength="4" placeholder="Re-enter new password"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+              </div>
+
+              <button type="submit"
+                class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-950 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                <i data-lucide="shield-check" class="w-4 h-4 text-saffron-400"></i>
+                <span>Update Admin Password</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Institute Details & Demo Data Reset -->
+          <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-slate-200 space-y-5">
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900 font-display">Institute Profile & Maintenance</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Portal configuration for Kaivalya Academy</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+              <div class="flex justify-between">
+                <span class="text-slate-500">Institute Name:</span>
+                <strong class="text-slate-900">Kaivalya Academy</strong>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Campus Address:</span>
+                <strong class="text-slate-900">Civil Lines, Sagar, M.P.</strong>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Storage Engine:</span>
+                <strong class="text-emerald-700">Browser LocalStorage Active</strong>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-rose-600 mb-2">Danger Zone</h4>
+              <p class="text-xs text-slate-500 mb-3">
+                Restore sample MPPSC & MP SI mock tests, clear uploaded files, and reset admin password back to <code class="bg-slate-100 px-1 rounded">admin123</code>.
+              </p>
+              <button type="button" onclick="confirmResetDemoData()"
+                class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs transition flex items-center gap-2">
+                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                <span>Reset Portal to Default Demo Data</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleChangeAdminPassword(e) {
+      e.preventDefault();
+      const currentInput = document.getElementById('curr-admin-pass').value;
+      const newPass = document.getElementById('new-admin-pass').value;
+      const confirmPass = document.getElementById('confirm-admin-pass').value;
+
+      const savedPass = localStorage.getItem(STORAGE_KEYS.ADMIN_PASS) || 'admin123';
+
+      if (currentInput !== savedPass) {
+        showToast('Current password is incorrect!', 'error');
+        return;
+      }
+      if (newPass.length < 4) {
+        showToast('New password must be at least 4 characters long.', 'error');
+        return;
+      }
+      if (newPass !== confirmPass) {
+        showToast('New password and Confirm password do not match.', 'error');
+        return;
+      }
+
+      localStorage.setItem(STORAGE_KEYS.ADMIN_PASS, newPass);
+      document.getElementById('curr-admin-pass').value = '';
+      document.getElementById('new-admin-pass').value = '';
+      document.getElementById('confirm-admin-pass').value = '';
+      showToast('Admin password updated successfully! Use your new password next time you log in.', 'success');
+    }
+
+    function confirmResetDemoData() {
+      showConfirm({
+        title: 'Reset All Portal Data?',
+        message: 'This will restore the default MPPSC & MP SI tests, clear all student attempts, and reset the admin password to "admin123".',
+        confirmText: 'Reset Everything',
+        isDanger: true,
+        onConfirm: () => {
+          localStorage.setItem(STORAGE_KEYS.ADMIN_PASS, 'admin123');
+          appState.tests = JSON.parse(JSON.stringify(DEFAULT_TESTS));
+          appState.attempts = [];
+          appState.uploadedFiles = JSON.parse(JSON.stringify(DEFAULT_FILES));
+          appState.selectedTestIdForQuestions = appState.tests[0].id;
+          saveTests();
+          saveAttempts();
+          saveFiles();
+          showToast('Portal reset to default demo state.', 'success');
+          render();
+        }
+      });
+    }
+
+    /*************************************************************************
+     * MASTER RENDER CONTROLLER
+     *************************************************************************/
+    function render() {
+      renderHeaderActions();
+      const root = document.getElementById('app-root');
+
+      switch (appState.view) {
+        case 'student-dashboard':
+          root.innerHTML = renderStudentDashboard();
+          break;
+        case 'cbt-exam':
+          root.innerHTML = renderCbtExamView();
+          break;
+        case 'result-view':
+          root.innerHTML = renderResultView();
+          break;
+        case 'admin-login':
+          root.innerHTML = renderAdminLoginView();
+          break;
+        case 'admin-dashboard':
+          root.innerHTML = renderAdminDashboard();
+          break;
+        case 'landing':
+        default:
+          root.innerHTML = renderLandingView();
+          break;
+      }
+
+      lucide.createIcons();
+    }
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
